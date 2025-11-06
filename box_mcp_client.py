@@ -29,7 +29,7 @@ class BoxMCPClient:
             "Content-Type": "application/json"
         }
     
-    def _make_mcp_request(self, tool_name: str, parameters: Dict[str, Any] = None) -> str:
+    def _make_mcp_request(self, tool_name: str, parameters: Optional[Dict[str, Any]] = None) -> str:
         """
         Make a request to the Box MCP server
         
@@ -47,7 +47,7 @@ class BoxMCPClient:
             
             # Simulate MCP response based on tool type
             if tool_name == "who_am_i":
-                return self._simulate_who_am_i()
+                return self.box_mcp_who_am_i()
             elif tool_name == "search_files_keyword":
                 return self._simulate_search_files(parameters)
             elif tool_name == "ai_qa_single_file":
@@ -450,7 +450,7 @@ def box_mcp_who_am_i() -> str:
         logger.error(f"❌ Error getting user info via MCP: {e}")
         return f"❌ **MCP Error:** Failed to get user information: {str(e)}"
 
-def box_mcp_search_files(query: str = "Project Phoenix", file_extensions: List[str] = None, metadata_filters: Dict[str, Any] = None) -> str:
+def box_mcp_search_files(query: str = "Project Phoenix", file_extensions: Optional[List[str]] = None, metadata_filters: Optional[Dict[str, Any]] = None) -> str:
     """
     Search for files using keywords via Box MCP server
     

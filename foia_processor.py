@@ -385,7 +385,7 @@ This analysis provides the foundation for your FOIA request processing workflow!
         logger.error(f"❌ Error in FOIA request analysis: {e}")
         return f"❌ **Analysis Error:** Failed to complete FOIA request analysis: {str(e)}"
 
-def box_foia_processor(search_query: str = "Project Phoenix", metadata_tags: List[str] = None) -> str:
+def box_foia_processor(search_query: str = "Project Phoenix", metadata_tags: Optional[List[str]] = None) -> str:
     """
     Process Box files for FOIA compliance, including metadata application and file locking
     

@@ -180,7 +180,7 @@ A professional enterprise content discovery assistant powered by Gemini, special
 
 ### Local Development
 ```bash
-python -m uvicorn agent_executor:app --reload
+python -m uvicorn main:app --reload
 ```
 
 ### Cloud Run Deployment
