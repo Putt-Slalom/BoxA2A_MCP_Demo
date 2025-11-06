@@ -47,7 +47,7 @@ class BoxMCPClient:
             
             # Simulate MCP response based on tool type
             if tool_name == "who_am_i":
-                return self.box_mcp_who_am_i()
+                return self._simulate_who_am_i()
             elif tool_name == "search_files_keyword":
                 return self._simulate_search_files(parameters)
             elif tool_name == "ai_qa_single_file":
